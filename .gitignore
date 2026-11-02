@@ -1,0 +1,6 @@
+obj/
+*.so
+test/test
+NOTES_SOUTENANCE.md
+.idea/
+*.pdf
