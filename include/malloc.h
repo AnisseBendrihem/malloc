@@ -43,4 +43,33 @@ typedef struct s_zone
 extern t_zone			*g_zones;	// la liste de toute les zones
 extern pthread_mutex_t	g_lock;		// le verrou pour les threads
 
+//---------------------------------------------------------------------------
+// les fonctions du sujet
+void	*malloc(size_t size);
+void	free(void *ptr);
+void	*realloc(void *ptr, size_t size);
+void	show_alloc_mem(void);
+
+// les version sans verrou, a appeler quand on a deja pris g_lock
+void	*malloc_unlocked(size_t size);
+void	free_unlocked(void *ptr);
+
+// zone.c
+t_type	get_type(size_t size);
+t_zone	*zone_new(t_type type, size_t size);
+void	zone_remove(t_zone *zone);
+
+// block.c
+t_block	*block_find_free(t_type type, size_t size);
+t_block	*block_find(void *ptr, t_zone **zone);
+void	block_split(t_block *block, size_t size);
+void	block_merge(t_zone *zone);
+
+// utils.c
+size_t	align_up(size_t size, size_t multiple);
+void	mem_copy(void *dst, const void *src, size_t len);
+void	mem_zero(void *dst, size_t len);
+void	print_str(const char *str);
+void	print_number(size_t number, size_t base);
+
 #endif
