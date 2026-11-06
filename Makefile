@@ -8,7 +8,8 @@ LINK	= libft_malloc.so
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror -fPIC -Iinclude
 
-SRCS	= src/utils.c
+SRCS	= src/zone.c \
+		  src/utils.c
 OBJS	= $(SRCS:src/%.c=obj/%.o)
 
 all: $(LINK)
