@@ -65,3 +65,20 @@ t_zone	*zone_new(t_type type, size_t size)
 	zone_insert(zone);									// on ajoute la zone a la liste
 	return (zone);
 }
+
+// enlever la zone de la liste et la rendre au systeme
+void	zone_remove(t_zone *zone)
+{
+	t_zone	*prev;
+
+	if (g_zones == zone)				// si cest la premiere de la liste
+		g_zones = zone->next;
+	else
+	{
+		prev = g_zones;
+		while (prev->next != zone)		// on cherche la zone juste avant
+			prev = prev->next;
+		prev->next = zone->next;		// on saute la zone a degager
+	}
+	munmap(zone, zone->size);			// on rend la memoire au systeme
+}
