@@ -9,6 +9,7 @@ CC		= cc
 CFLAGS	= -Wall -Wextra -Werror -fPIC -Iinclude
 
 SRCS	= src/zone.c \
+		  src/block.c \
 		  src/utils.c
 OBJS	= $(SRCS:src/%.c=obj/%.o)
 
