@@ -22,3 +22,21 @@ t_block	*block_find_free(t_type type, size_t size)
 	}
 	return (NULL);									// ya aucun bloc libre assez grand
 }
+
+// couper un bloc en 2 : on garde size octets et le reste devient un nouveau bloc libre
+// avant : [ en-tete |            bloc trop grand              ]
+// apres : [ en-tete |   size   ][ en-tete |   reste (libre)   ]
+void	block_split(t_block *block, size_t size)
+{
+	t_block	*rest;
+
+	if (block->size < size + sizeof(t_block) + ALIGNMENT)	// le reste est trop petit pour un en-tete + 16 octets, on coupe pas
+		return ;
+	rest = (t_block *)((char *)(block + 1) + size);		// le nouveau bloc commence juste apres nos size octets
+	rest->size = block->size - size - sizeof(t_block);	// ce quil reste moins son en-tete
+	rest->asked = 0;
+	rest->free = 1;										// il est libre
+	rest->next = block->next;							// on le met entre block et le suivant
+	block->size = size;
+	block->next = rest;
+}
