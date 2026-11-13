@@ -23,6 +23,33 @@ t_block	*block_find_free(t_type type, size_t size)
 	return (NULL);									// ya aucun bloc libre assez grand
 }
 
+// retrouver le bloc utiliser qui commence pile a ptr
+// return NULL si ptr vient pas de notre malloc ou si il est deja free
+t_block	*block_find(void *ptr, t_zone **zone)
+{
+	t_block	*block;
+	char	*start;
+
+	*zone = g_zones;
+	while (*zone != NULL)							// on cherche la zone qui contient ladresse ptr
+	{
+		start = (char *)*zone;
+		if ((char *)ptr > start && (char *)ptr < start + (*zone)->size)	// ptr est entre le debut et la fin de la zone
+			break ;
+		*zone = (*zone)->next;
+	}
+	if (*zone == NULL)								// ptr est dans aucune zone
+		return (NULL);
+	block = (*zone)->blocks;
+	while (block != NULL)							// on parcour les blocs de la zone
+	{
+		if ((void *)(block + 1) == ptr && !block->free)	// cest pile le debut dun bloc et il est utiliser
+			return (block);
+		block = block->next;
+	}
+	return (NULL);									// ptr tombe au milieu dun bloc ou sur un bloc deja free
+}
+
 // couper un bloc en 2 : on garde size octets et le reste devient un nouveau bloc libre
 // avant : [ en-tete |            bloc trop grand              ]
 // apres : [ en-tete |   size   ][ en-tete |   reste (libre)   ]
