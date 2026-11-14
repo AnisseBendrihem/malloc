@@ -67,3 +67,23 @@ void	block_split(t_block *block, size_t size)
 	block->size = size;
 	block->next = rest;
 }
+
+// defragmentation : quand 2 blocs a cote sont libre on les recolle en un seul
+// avant : [ libre 32 ][ libre 64 ][ utiliser ]
+// apres : [      libre 128       ][ utiliser ]     (32 + en-tete 32 + 64)
+void	block_merge(t_zone *zone)
+{
+	t_block	*block;
+
+	block = zone->blocks;
+	while (block != NULL && block->next != NULL)		// on parcour les blocs 2 par 2
+	{
+		if (block->free && block->next->free)			// les 2 sont libre
+		{
+			block->size += sizeof(t_block) + block->next->size;	// le premier mange le deuxieme et son en-tete
+			block->next = block->next->next;			// on saute le deuxieme, on avance pas pour retester avec le suivant
+		}
+		else
+			block = block->next;						// sinon on passe au suivant
+	}
+}
