@@ -9,6 +9,7 @@ CC		= cc
 CFLAGS	= -Wall -Wextra -Werror -fPIC -Iinclude
 
 SRCS	= src/malloc.c \
+		  src/free.c \
 		  src/zone.c \
 		  src/block.c \
 		  src/utils.c
