@@ -31,3 +31,22 @@ void	mem_zero(void *dst, size_t len)
 		i++;
 	}
 }
+
+// print une string avec write (pas de printf parce que printf appelle malloc)
+void	print_str(const char *str)
+{
+	size_t	len;
+
+	len = 0;
+	while (str[len] != '\0')	// on compte la taille
+		len++;
+	write(1, str, len);
+}
+
+// print un nombre en base 10 ou 16
+void	print_number(size_t number, size_t base)
+{
+	if (number >= base)									// si ya plusieurs chiffre on print dabord ceux de gauche
+		print_number(number / base, base);
+	write(1, &"0123456789ABCDEF"[number % base], 1);	// puis le dernier chiffre
+}
