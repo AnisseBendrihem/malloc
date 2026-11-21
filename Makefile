@@ -11,6 +11,7 @@ CFLAGS	= -Wall -Wextra -Werror -fPIC -Iinclude
 SRCS	= src/malloc.c \
 		  src/free.c \
 		  src/realloc.c \
+		  src/extras.c \
 		  src/zone.c \
 		  src/block.c \
 		  src/show_alloc_mem.c \

@@ -50,6 +50,11 @@ void	free(void *ptr);
 void	*realloc(void *ptr, size_t size);
 void	show_alloc_mem(void);
 
+// pas dans le sujet mais obliger pour que les vrai programme marche (extras.c)
+void	*calloc(size_t count, size_t size);
+void	*reallocarray(void *ptr, size_t count, size_t size);
+size_t	malloc_usable_size(void *ptr);
+
 // les version sans verrou, a appeler quand on a deja pris g_lock
 void	*malloc_unlocked(size_t size);
 void	free_unlocked(void *ptr);
