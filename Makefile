@@ -30,12 +30,16 @@ obj/%.o: src/%.c include/malloc.h
 	@mkdir -p obj
 	$(CC) $(CFLAGS) -c $< -o $@
 
+test: $(LINK)
+	$(CC) -w -fno-builtin test/test.c -o test/test -L. -lft_malloc
+	LD_LIBRARY_PATH=. ./test/test
+
 clean:
 	rm -rf obj
 
 fclean: clean
-	rm -f $(NAME) $(LINK)
+	rm -f $(NAME) $(LINK) test/test
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all test clean fclean re
