@@ -24,7 +24,7 @@ $(LINK): $(NAME)
 	ln -sf $(NAME) $(LINK)
 
 $(NAME): $(OBJS)
-	$(CC) -shared -o $(NAME) $(OBJS) -lpthread
+	$(CC) -shared -Wl,-Bsymbolic -o $(NAME) $(OBJS) -lpthread
 
 obj/%.o: src/%.c include/malloc.h
 	@mkdir -p obj
