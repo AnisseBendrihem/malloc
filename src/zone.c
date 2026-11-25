@@ -22,7 +22,7 @@ static size_t	zone_size(t_type type, size_t size)
 		total += MIN_ALLOCS * (sizeof(t_block) + SMALL_MAX);	// 100 blocs de 1024 + leur en-tete = 105632
 	else
 		total += sizeof(t_block) + size;						// LARGE : juste le bloc demander
-	return (align_up(total, sysconf(_SC_PAGESIZE)));			// on arrondi a la page : TINY = 16384, SMALL = 106496
+	return (align_up(total, (size_t)sysconf(_SC_PAGESIZE)));	// on arrondi a la page : TINY = 16384, SMALL = 106496
 }
 
 // ranger la zone dans la liste globale, trier par adresse (pour show_alloc_mem)

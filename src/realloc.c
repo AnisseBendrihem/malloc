@@ -5,11 +5,11 @@ static int	resize_in_place(t_zone *zone, t_block *block, size_t size)
 {
 	t_block	*next;
 
+	if (get_type(size) != zone->type)		// la nouvelle taille change de type (genre TINY -> SMALL) : faut changer de zone
+		return (0);
 	if (block->size >= size)				// le bloc est deja assez grand, ya rien a faire
 		return (1);
 	next = block->next;
-	if (get_type(size) != zone->type)		// la nouvelle taille change de type (genre TINY -> SMALL)
-		return (0);
 	if (next == NULL || !next->free)		// ya pas de bloc libre juste apres
 		return (0);
 	if (block->size + sizeof(t_block) + next->size < size)	// meme les 2 blocs coller cest trop petit
@@ -20,12 +20,26 @@ static int	resize_in_place(t_zone *zone, t_block *block, size_t size)
 	return (1);
 }
 
+// ca rentre pas sur place : on prend un nouveau bloc, on copie dedans et on free lancien
+static void	*move_block(t_block *block, void *ptr, size_t size)
+{
+	void	*new_ptr;
+
+	new_ptr = malloc_unlocked(size);		// on prend un nouveau bloc de la bonne taille
+	if (new_ptr == NULL)
+		return (NULL);						// si ca echoue lancien bloc bouge pas
+	if (size > block->asked)
+		size = block->asked;				// on copie le plus petit des 2 : lancienne taille ou la nouvelle
+	mem_copy(new_ptr, ptr, size);			// on copie ce quil y avait dans lancien bloc
+	free_unlocked(ptr);						// on free lancien bloc
+	return (new_ptr);
+}
+
 // le vrai realloc, sans le verrou
 static void	*realloc_unlocked(void *ptr, size_t size)
 {
 	t_zone	*zone;
 	t_block	*block;
-	void	*new_ptr;
 
 	if (ptr == NULL)							// realloc(NULL, size) cest juste un malloc
 		return (malloc_unlocked(size));
@@ -42,12 +56,7 @@ static void	*realloc_unlocked(void *ptr, size_t size)
 		block->asked = size;
 		return (ptr);							// on rend le meme pointeur
 	}
-	new_ptr = malloc_unlocked(size);			// sinon on prend un nouveau bloc plus grand
-	if (new_ptr == NULL)
-		return (NULL);							// si ca echoue lancien bloc bouge pas
-	mem_copy(new_ptr, ptr, block->asked);		// on copie ce quil y avait dans lancien bloc
-	free_unlocked(ptr);							// on free lancien bloc
-	return (new_ptr);
+	return (move_block(block, ptr, size));		// sinon on demenage dans un nouveau bloc
 }
 
 void	*realloc(void *ptr, size_t size)
