@@ -15,7 +15,7 @@ void	*calloc(size_t count, size_t size)
 	pthread_mutex_lock(&g_lock);				// on prend le verrou
 	ptr = malloc_unlocked(count * size);
 	if (ptr != NULL)
-		mem_zero(ptr, count * size);			// on met tout a 0
+		ft_bzero(ptr, count * size);			// on met tout a 0
 	pthread_mutex_unlock(&g_lock);				// on le rend
 	return (ptr);
 }

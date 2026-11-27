@@ -30,7 +30,7 @@ static void	*move_block(t_block *block, void *ptr, size_t size)
 		return (NULL);						// si ca echoue lancien bloc bouge pas
 	if (size > block->asked)
 		size = block->asked;				// on copie le plus petit des 2 : lancienne taille ou la nouvelle
-	mem_copy(new_ptr, ptr, size);			// on copie ce quil y avait dans lancien bloc
+	ft_memcpy(new_ptr, ptr, size);			// on copie ce quil y avait dans lancien bloc
 	free_unlocked(ptr);						// on free lancien bloc
 	return (new_ptr);
 }

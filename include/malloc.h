@@ -6,6 +6,7 @@
 # include <unistd.h>
 # include <pthread.h>
 # include <sys/mman.h>
+# include "libft.h"				// ma libft : ft_memcpy, ft_memset, ft_bzero, ft_putstr_fd
 
 # define ALIGNMENT	16			// toute les adresse quon rend sont des multiple de 16
 # define TINY_MAX	128			// le "n" du sujet : de 1 a 128 octets ca va dans une zone TINY
@@ -72,9 +73,8 @@ void	block_merge(t_zone *zone);
 
 // utils.c
 size_t	align_up(size_t size, size_t multiple);
-void	mem_copy(void *dst, const void *src, size_t len);
-void	mem_zero(void *dst, size_t len);
-void	print_str(const char *str);
 void	print_number(size_t number, size_t base);
+void	print_address(void *address);
+void	print_zone(t_zone *zone);
 
 #endif
