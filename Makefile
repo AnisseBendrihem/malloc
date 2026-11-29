@@ -16,6 +16,7 @@ SRCS	= src/malloc.c \
 		  src/zone.c \
 		  src/block.c \
 		  src/show_alloc_mem.c \
+		  src/debug.c \
 		  src/utils.c
 OBJS	= $(SRCS:src/%.c=obj/%.o)
 

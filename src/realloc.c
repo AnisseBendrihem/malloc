@@ -54,6 +54,7 @@ static void	*realloc_unlocked(void *ptr, size_t size)
 	if (resize_in_place(zone, block, align_up(size, ALIGNMENT)))	// si ca rentre sur place
 	{
 		block->asked = size;
+		debug_log("realloc", ptr, size);		// bonus : si MALLOC_LOG=1 on print le realloc sur place
 		return (ptr);							// on rend le meme pointeur
 	}
 	return (move_block(block, ptr, size));		// sinon on demenage dans un nouveau bloc

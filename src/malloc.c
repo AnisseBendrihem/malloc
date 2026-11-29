@@ -1,6 +1,6 @@
 #include "malloc.h"
 
-t_zone			*g_zones = NULL;						// la liste des zones, vide au debut
+t_heap			g_heap = {NULL, 0, 0, 0, 0};			// pas de zone au debut, et les options de debug a 0
 pthread_mutex_t	g_lock = PTHREAD_MUTEX_INITIALIZER;		// le verrou pour les threads
 
 //---------------------------------------------------------------------------
@@ -44,6 +44,7 @@ void	*malloc_unlocked(size_t size)
 		block_split(block, size);			// on coupe le bloc, le reste redevient un bloc libre
 	block->free = 0;						// on dit que le bloc est utiliser
 	block->asked = asked;
+	debug_malloc(block + 1, asked);			// bonus : les options de debug (log et scribble)
 	return (block + 1);						// ladresse quon rend est juste apres len-tete
 }
 

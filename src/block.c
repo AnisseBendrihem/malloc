@@ -6,7 +6,7 @@ t_block	*block_find_free(t_type type, size_t size)
 	t_zone	*zone;
 	t_block	*block;
 
-	zone = g_zones;
+	zone = g_heap.zones;
 	while (zone != NULL)							// on parcour toute les zones
 	{
 		block = NULL;
@@ -30,7 +30,7 @@ t_block	*block_find(void *ptr, t_zone **zone)
 	t_block	*block;
 	char	*start;
 
-	*zone = g_zones;
+	*zone = g_heap.zones;
 	while (*zone != NULL)							// on cherche la zone qui contient ladresse ptr
 	{
 		start = (char *)*zone;

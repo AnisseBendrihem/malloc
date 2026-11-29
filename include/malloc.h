@@ -39,9 +39,19 @@ typedef struct s_zone
 	struct s_zone	*next;	// la zone dapres (la liste est trier par adresse)
 }	t_zone;
 
+// tout ce que malloc doit retenir, ranger dans une seul globale
+typedef struct s_heap
+{
+	t_zone	*zones;		// la liste de toute les zones
+	int		env_read;	// 1 quand on a deja lu les variable denvironnement
+	int		log;		// MALLOC_LOG=1 : print chaque malloc / free / realloc
+	int		scribble;	// MALLOC_SCRIBBLE=1 : rempli les blocs de 0xAA au malloc et de 0x55 au free
+	int		leaks;		// MALLOC_LEAKS=1 : print ce qui a jamais ete free a la fin du programme
+}	t_heap;
+
 //---------------------------------------------------------------------------
 // les 2 seul globale (le sujet en autorise 2)
-extern t_zone			*g_zones;	// la liste de toute les zones
+extern t_heap			g_heap;		// les zones + les options de debug
 extern pthread_mutex_t	g_lock;		// le verrou pour les threads
 
 //---------------------------------------------------------------------------
@@ -70,6 +80,11 @@ t_block	*block_find_free(t_type type, size_t size);
 t_block	*block_find(void *ptr, t_zone **zone);
 void	block_split(t_block *block, size_t size);
 void	block_merge(t_zone *zone);
+
+// debug.c (bonus)
+void	debug_log(char *name, void *ptr, size_t size);
+void	debug_malloc(void *ptr, size_t size);
+void	debug_free(void *ptr, size_t size);
 
 // utils.c
 size_t	align_up(size_t size, size_t multiple);

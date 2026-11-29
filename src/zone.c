@@ -30,13 +30,13 @@ static void	zone_insert(t_zone *zone)
 {
 	t_zone	*prev;
 
-	if (g_zones == NULL || zone < g_zones)				// liste vide ou zone avant la premiere : elle passe en premier
+	if (g_heap.zones == NULL || zone < g_heap.zones)				// liste vide ou zone avant la premiere : elle passe en premier
 	{
-		zone->next = g_zones;
-		g_zones = zone;
+		zone->next = g_heap.zones;
+		g_heap.zones = zone;
 		return ;
 	}
-	prev = g_zones;
+	prev = g_heap.zones;
 	while (prev->next != NULL && prev->next < zone)		// on avance tant que la suivante a une adresse plus petite
 		prev = prev->next;
 	zone->next = prev->next;							// on met la zone entre prev et la suivante
@@ -71,11 +71,11 @@ void	zone_remove(t_zone *zone)
 {
 	t_zone	*prev;
 
-	if (g_zones == zone)				// si cest la premiere de la liste
-		g_zones = zone->next;
+	if (g_heap.zones == zone)				// si cest la premiere de la liste
+		g_heap.zones = zone->next;
 	else
 	{
-		prev = g_zones;
+		prev = g_heap.zones;
 		while (prev->next != zone)		// on cherche la zone juste avant
 			prev = prev->next;
 		prev->next = zone->next;		// on saute la zone a degager

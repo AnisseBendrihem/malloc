@@ -5,7 +5,7 @@ static int	is_only_zone_of_type(t_zone *zone)
 {
 	t_zone	*other;
 
-	other = g_zones;
+	other = g_heap.zones;
 	while (other != NULL)									// on parcour toute les zones
 	{
 		if (other != zone && other->type == zone->type)		// ya une autre zone du meme type
@@ -30,6 +30,7 @@ void	free_unlocked(void *ptr)
 	block = block_find(ptr, &zone);		// on retrouve le bloc qui va avec ptr
 	if (block == NULL)					// pointeur inconnu ou deja free : on fait rien, pas de crash
 		return ;
+	debug_free(ptr, block->asked);		// bonus : les options de debug (log et scribble)
 	block->free = 1;					// on dit que le bloc est libre
 	block_merge(zone);					// on recolle les blocs libre qui sont a cote (defragmentation)
 	if (!zone_is_empty(zone))			// il reste des malloc dans la zone donc on la garde

@@ -40,7 +40,7 @@ void	show_alloc_mem(void)
 
 	pthread_mutex_lock(&g_lock);		// on prend le verrou pour que personne touche aux zones pendant quon print
 	total = 0;
-	zone = g_zones;
+	zone = g_heap.zones;
 	while (zone != NULL)				// les zones sont deja trier par adresse donc on a juste a parcourir
 	{
 		total += show_zone(zone);
@@ -50,4 +50,14 @@ void	show_alloc_mem(void)
 	print_number(total, 10);
 	ft_putstr_fd(" bytes\n", 1);
 	pthread_mutex_unlock(&g_lock);		// on le rend
+}
+
+// bonus : appeler tout seul a la fin du programme, si MALLOC_LEAKS=1 on print ce qui a jamais ete free
+__attribute__((destructor))
+static void	show_leaks_at_exit(void)
+{
+	if (!g_heap.leaks)
+		return ;
+	ft_putstr_fd("--- MALLOC_LEAKS : still allocated at exit ---\n", 1);
+	show_alloc_mem();
 }
