@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 void	show_alloc_mem(void);
+void	show_alloc_mem_ex(void);
 
 static void	title(const char *str)
 {
@@ -98,11 +99,31 @@ static void	test_many(void)
 	show_alloc_mem();
 }
 
+static void	test_bonus(void)
+{
+	char	*a;
+	char	*b;
+	char	*c;
+
+	title("6. Bonus : show_alloc_mem_ex (dump hexa + blocs libres)");
+	a = malloc(42);
+	b = malloc(20);
+	c = malloc(100);
+	strcpy(a, "bonjour la soutenance");
+	strcpy(b, "42");
+	memset(c, 'A', 100);
+	free(b);
+	show_alloc_mem_ex();
+	free(a);
+	free(c);
+}
+
 int	main(void)
 {
 	test_three_types();
 	test_realloc();
 	test_errors();
 	test_many();
+	test_bonus();
 	return (0);
 }

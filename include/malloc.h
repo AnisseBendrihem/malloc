@@ -13,6 +13,7 @@
 # define SMALL_MAX	1024		// le "m" du sujet : de 129 a 1024 ca va dans une zone SMALL, au dessus cest LARGE
 # define MIN_ALLOCS	100			// une zone TINY ou SMALL doit pouvoir contenir au moins 100 malloc
 # define MAX_SIZE	PTRDIFF_MAX	// au dessus on refuse direct sinon les calcul de taille deborde
+# define DUMP_MAX	64			// show_alloc_mem_ex montre au max 64 octets par bloc
 
 typedef enum e_type
 {
@@ -60,6 +61,9 @@ void	*malloc(size_t size);
 void	free(void *ptr);
 void	*realloc(void *ptr, size_t size);
 void	show_alloc_mem(void);
+
+// bonus
+void	show_alloc_mem_ex(void);
 
 // pas dans le sujet mais obliger pour que les vrai programme marche (extras.c)
 void	*calloc(size_t count, size_t size);
